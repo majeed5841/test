@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{CATEGORY_NAME}} Tools - Divine Tools Hub</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1><a href="/">✨ Divine Tools Hub</a></h1>
+            <nav>
+                <a href="/">Home</a> | 
+                <a href="search.html">Search</a>
+            </nav>
+        </header>
+
+        <h2 class="category-title">{{CATEGORY_NAME}} Tools</h2>
+        <p class="category-description">{{CATEGORY_DESCRIPTION}}</p>
+
+        <div class="tools-grid" id="categoryTools">
+            <!-- Tools will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const category = '{{CATEGORY_NAME}}';
+        const categoryTools = []; // Will be populated from metadata
+        
+        function displayCategoryTools() {
+            const filtered = categoryTools.filter(tool => tool.category === category);
+            const container = document.getElementById('categoryTools');
+            
+            filtered.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'tool-card';
+                card.innerHTML = `
+                    <h3><a href="${tool.slug}/">${tool.title}</a></h3>
+                    <p>${tool.description}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        displayCategoryTools();
+    </script>
+</body>
+</html>
+

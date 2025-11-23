@@ -1,0 +1,86 @@
+===========================================
+TOOL FACTORY TEMPLATE - USAGE EXAMPLE
+===========================================
+
+This file shows how to replace placeholders with actual content.
+
+EXAMPLE TOOL: "Text Word Counter"
+
+-------------------------------------------
+1. REPLACE IN index.html
+-------------------------------------------
+
+{{TOOL_TITLE}} → Text Word Counter
+{{TOOL_DESCRIPTION}} → Count words, characters, sentences, and paragraphs in any text
+{{CATEGORY}} → Text Utility
+
+{{INPUT_FIELDS}} → 
+<div class="input-field">
+    <label for="textInput">Enter Text</label>
+    <textarea id="textInput" name="text" placeholder="Paste or type your text here..." rows="8"></textarea>
+</div>
+
+{{EXAMPLE}} → 
+The quick brown fox jumps over the lazy dog. This is a sample sentence for testing word counting functionality. It contains multiple sentences and demonstrates how the tool works.
+
+-------------------------------------------
+2. REPLACE IN script.js
+-------------------------------------------
+
+CONFIG object:
+const CONFIG = {
+    toolTitle: 'Text Word Counter',
+    toolDescription: 'Count words, characters, sentences, and paragraphs in any text',
+    category: 'Text Utility',
+    example: 'The quick brown fox jumps over the lazy dog. This is a sample sentence for testing word counting functionality. It contains multiple sentences and demonstrates how the tool works.'
+};
+
+executeLogic() method:
+executeLogic(inputs) {
+    const text = inputs.text || '';
+    const words = text.trim() === '' ? [] : text.trim().split(/\s+/);
+    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+    const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+    
+    return {
+        characterCount: text.length,
+        characterCountNoSpaces: text.replace(/\s/g, '').length,
+        wordCount: words.length,
+        sentenceCount: sentences.length,
+        paragraphCount: paragraphs.length || 1,
+        averageWordsPerSentence: words.length / (sentences.length || 1),
+        readingTime: Math.ceil(words.length / 200) // Assuming 200 words per minute
+    };
+}
+
+validateInputs() method:
+validateInputs(inputs) {
+    if (!inputs.text || inputs.text.trim() === '') {
+        throw new Error('Please enter some text to analyze');
+    }
+    return true;
+}
+
+loadExample() method:
+loadExample() {
+    const exampleInput = document.getElementById('textInput');
+    if (exampleInput) {
+        exampleInput.value = CONFIG.example;
+    }
+    toastManager.info('Example loaded. Click "Process" to see the result.');
+}
+
+-------------------------------------------
+3. FINAL RESULT
+-------------------------------------------
+
+After replacement, you'll have a fully functional:
+- Text Word Counter tool
+- With proper SEO tags
+- Dark/light mode support
+- Export functionality
+- Error handling
+- Mobile responsive design
+
+===========================================
+
